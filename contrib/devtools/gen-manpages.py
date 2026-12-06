@@ -10,7 +10,7 @@ import tempfile
 import argparse
 
 BINARIES = [
-'bin/bitcoin',
+'bin/sha256coin',
 'bin/sha256coind',
 'bin/sha256coin-cli',
 'bin/sha256coin-tx',
