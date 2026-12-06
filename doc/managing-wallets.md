@@ -19,11 +19,11 @@ $ sha256coin-cli createwallet "wallet-01"
 
 By default, wallets are created in the `wallets` folder of the data directory, which varies by operating system, as shown below. The user can change the default by using the `-datadir` or `-walletdir` initialization parameters.
 
-| Operating System | Default wallet directory                                    |
-| -----------------|:------------------------------------------------------------|
-| Linux            | `/home/<user>/.bitcoin/wallets`                             |
-| Windows          | `C:\Users\<user>\AppData\Local\Bitcoin\wallets`             |
-| macOS            | `/Users/<user>/Library/Application Support/Bitcoin/wallets` |
+| Operating System | Default wallet directory                                       |
+| -----------------|:---------------------------------------------------------------|
+| Linux            | `/home/<user>/.sha256coin/wallets`                             |
+| Windows          | `C:\Users\<user>\AppData\Local\SHA256Coin\wallets`             |
+| macOS            | `/Users/<user>/Library/Application Support/SHA256Coin/wallets` |
 
 ### 1.2 Encrypting the Wallet
 
