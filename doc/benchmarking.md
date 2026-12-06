@@ -8,17 +8,17 @@ thread queue, wallet balance.
 Running
 ---------------------
 
-For benchmarking, you only need to compile `bench_bitcoin`.  The bench runner
+For benchmarking, you only need to compile `bench_sha256coin`.  The bench runner
 warns if you configure with `-DCMAKE_BUILD_TYPE=Debug`, but consider if building without
 it will impact the benchmark(s) you are interested in by unlatching log printers
 and lock analysis.
 
     cmake -B build -DBUILD_BENCH=ON
-    cmake --build build -t bench_bitcoin
+    cmake --build build -t bench_sha256coin
 
 After compiling bitcoin-core, the benchmarks can be run with:
 
-    build/bin/bench_bitcoin
+    build/bin/bench_sha256coin
 
 The output will look similar to:
 ```
@@ -40,7 +40,7 @@ The output will look similar to:
 Help
 ---------------------
 
-    build/bin/bench_bitcoin -h
+    build/bin/bench_sha256coin -h
 
 To print the various options, like listing the benchmarks without running them
 or using a regex filter to only run certain benchmarks.

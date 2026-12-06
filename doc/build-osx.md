@@ -2,7 +2,7 @@
 
 **Updated for MacOS [26](https://www.apple.com/os/macos/)**
 
-This guide describes how to build bitcoind, command-line utilities, and GUI on macOS.
+This guide describes how to build sha256coind, command-line utilities, and GUI on macOS.
 
 ## Preparation
 
@@ -183,14 +183,14 @@ cmake --build build --target deploy
 
 ## Running Bitcoin Core
 
-Bitcoin Core should now be available at `./build/bin/bitcoind`.
-If you compiled support for the GUI, it should be available at `./build/bin/bitcoin-qt`.
+Bitcoin Core should now be available at `./build/bin/sha256coind`.
+If you compiled support for the GUI, it should be available at `./build/bin/sha256coin-qt`.
 
-There is also a multifunction command line interface at `./build/bin/bitcoin`
-supporting subcommands like `bitcoin node`, `bitcoin gui`, `bitcoin rpc`, and
-others that can be listed with `bitcoin help`.
+There is also a multifunction command line interface at `./build/bin/sha256coin`
+supporting subcommands like `sha256coin node`, `sha256coin gui`, `sha256coin rpc`, and
+others that can be listed with `sha256coin help`.
 
-The first time you run `bitcoind` or `bitcoin-qt`, it will start downloading the blockchain.
+The first time you run `sha256coind` or `sha256coin-qt`, it will start downloading the blockchain.
 This process could take many hours, or even days on slower than average systems.
 
 By default, blockchain and wallet data files will be stored in:
@@ -218,8 +218,8 @@ tail -f $HOME/Library/Application\ Support/Bitcoin/debug.log
 ## Other commands:
 
 ```shell
-./build/bin/bitcoind -daemon      # Starts the bitcoin daemon.
-./build/bin/bitcoin-cli --help    # Outputs a list of command-line options.
-./build/bin/bitcoin-cli help      # Outputs a list of RPC commands when the daemon is running.
-./build/bin/bitcoin-qt -server # Starts the bitcoin-qt server mode, allows bitcoin-cli control
+./build/bin/sha256coind -daemon      # Starts the bitcoin daemon.
+./build/bin/sha256coin-cli --help    # Outputs a list of command-line options.
+./build/bin/sha256coin-cli help      # Outputs a list of RPC commands when the daemon is running.
+./build/bin/sha256coin-qt -server # Starts the sha256coin-qt server mode, allows sha256coin-cli control
 ```

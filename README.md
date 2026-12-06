@@ -57,7 +57,7 @@ Full details: [doc/release-notes.md](doc/release-notes.md).
 Rebased onto upstream **Bitcoin Core v31.1** (from v30.0), carrying forward roughly a year and a half of upstream fixes and improvements, plus:
 
 - **Testnet fixes** — testnet3 and testnet4 nodes were silently connecting to the *real* Bitcoin test networks instead of S256's own (unmodified network magic bytes and DNS/fixed seeds inherited from upstream); both are now properly isolated on their own network identity, with freshly mined genesis blocks and working difficulty adjustment.
-- **Fixed a persistent sync warning** — "unknown new rules activated (versionbit 2)" no longer appears in bitcoin-qt or the daemon after every sync.
+- **Fixed a persistent sync warning** — "unknown new rules activated (versionbit 2)" no longer appears in sha256coin-qt or the daemon after every sync.
 - **Critical fix caught before it could ship** — this rebase briefly introduced a bug that would have crashed every node on its very first sync (a missing anti-DoS parameter for header synchronization); found via a live sync test against real mainnet peers, fixed, and re-verified before release. It was never active on any released version.
 - **Pre-fork validation** — rehearsed the upcoming AuxPoW/LWMA transition at block 17,500 end to end, including a simulated hashrate drop and recovery, to check LWMA's difficulty response before the real fork happens. See [Pre-Fork Validation](#pre-fork-validation) below.
 - **Automated releases** — tagged releases now build and publish Linux and Windows binaries automatically.
@@ -113,7 +113,7 @@ Refer to the build documentation in the `doc/` folder:
 
 ### Quick Build (Linux)
 
-#### Option 1: CLI Only (daemon + bitcoin-cli)
+#### Option 1: CLI Only (daemon + sha256coin-cli)
 ```bash
 # Install dependencies (Ubuntu/Debian)
 sudo apt-get update

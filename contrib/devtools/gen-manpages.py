@@ -11,12 +11,12 @@ import argparse
 
 BINARIES = [
 'bin/bitcoin',
-'bin/bitcoind',
-'bin/bitcoin-cli',
-'bin/bitcoin-tx',
-'bin/bitcoin-wallet',
-'bin/bitcoin-util',
-'bin/bitcoin-qt',
+'bin/sha256coind',
+'bin/sha256coin-cli',
+'bin/sha256coin-tx',
+'bin/sha256coin-wallet',
+'bin/sha256coin-util',
+'bin/sha256coin-qt',
 ]
 
 parser = argparse.ArgumentParser(
