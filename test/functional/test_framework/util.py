@@ -272,7 +272,7 @@ class Binaries:
         return self._argv("rpc", self.paths.bitcoincli) + ["-nonamed"]
 
     def bench_argv(self):
-        "Return argv array that should be used to invoke bench_bitcoin"
+        "Return argv array that should be used to invoke bench_sha256coin"
         return self._argv("bench", self.paths.bitcoin_bench)
 
     def tx_argv(self):
@@ -288,7 +288,7 @@ class Binaries:
         return self._argv("wallet", self.paths.bitcoinwallet)
 
     def chainstate_argv(self):
-        "Return argv array that should be used to invoke bitcoin-chainstate"
+        "Return argv array that should be used to invoke sha256coin-chainstate"
         return self._argv("chainstate", self.paths.bitcoinchainstate)
 
     def _argv(self, command, bin_path, need_ipc=False):
@@ -320,29 +320,22 @@ def get_binary_paths(config):
     paths = types.SimpleNamespace()
     binaries = {
         "bitcoin": "BITCOIN_BIN",
-        "bitcoind": "BITCOIND",
-        "bench_bitcoin": "BITCOIN_BENCH",
-        "bitcoin-cli": "BITCOINCLI",
-        "bitcoin-util": "BITCOINUTIL",
-        "bitcoin-tx": "BITCOINTX",
-        "bitcoin-chainstate": "BITCOINCHAINSTATE",
-        "bitcoin-wallet": "BITCOINWALLET",
+        "sha256coind": "BITCOIND",
+        "bench_sha256coin": "BITCOIN_BENCH",
+        "sha256coin-cli": "BITCOINCLI",
+        "sha256coin-util": "BITCOINUTIL",
+        "sha256coin-tx": "BITCOINTX",
+        "sha256coin-chainstate": "BITCOINCHAINSTATE",
+        "sha256coin-wallet": "BITCOINWALLET",
     }
-    # Set paths to bitcoin core binaries allowing overrides with environment
-    # variables.
-    # S256: OUTPUT_NAME of these targets in src/CMakeLists.txt
-    output_names = {
-        "bitcoind": "sha256coind",
-        "bitcoin-cli": "sha256coin-cli",
-        "bitcoin-util": "sha256coin-util",
-        "bitcoin-tx": "sha256coin-tx",
-        "bitcoin-wallet": "sha256coin-wallet",
-    }
+    # Set paths to the binaries allowing overrides with environment
+    # variables. The keys are the CMake target names, which are also the
+    # file names in the build directory.
     for binary, env_variable_name in binaries.items():
         default_filename = os.path.join(
             config["environment"]["BUILDDIR"],
             "bin",
-            output_names.get(binary, binary) + config["environment"]["EXEEXT"],
+            binary + config["environment"]["EXEEXT"],
         )
         setattr(paths, env_variable_name.lower(), os.getenv(env_variable_name, default=default_filename))
     # BITCOIN_CMD environment variable can be specified to invoke bitcoin

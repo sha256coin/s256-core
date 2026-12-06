@@ -54,7 +54,7 @@ jobs:
         run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DENABLE_IPC=OFF -DBUILD_GUI=OFF -DBUILD_TESTS=ON -DBUILD_TX=ON -DBUILD_UTIL=ON -DBUILD_WALLET_TOOL=ON -DWITH_ZMQ=ON
 
       - name: Build
-        run: cmake --build build -j$(nproc) --target bitcoind bitcoin-cli bitcoin-tx bitcoin-util bitcoin-wallet
+        run: cmake --build build -j$(nproc) --target sha256coind sha256coin-cli sha256coin-tx sha256coin-util sha256coin-wallet
 
       - name: Run AuxPoW functional tests
         run: python3 build/test/functional/test_runner.py --jobs=$(nproc) ${{ env.AUXPOW_TESTS }}

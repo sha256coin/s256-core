@@ -15,7 +15,7 @@ name: Release
 # Test gate (also): the `functional` job runs the AuxPoW functional tests
 # (functional-tests.yml) and `publish` needs it.
 #
-# Test gate: the linux64 and both macOS legs run test_bitcoin (native, so
+# Test gate: the linux64 and both macOS legs run test_sha256coin (native, so
 # they actually can) with the exclude list documented in the S256
 # test-debt notes -- everything in that list is either a known
 # crash/cascade bug (excluded so one bad suite doesn't corrupt the whole
@@ -89,7 +89,7 @@ jobs:
       - name: Run unit tests
         if: matrix.run_tests
         working-directory: build
-        run: ./bin/test_bitcoin ${{ env.TEST_EXCLUDES }}
+        run: ./bin/test_sha256coin ${{ env.TEST_EXCLUDES }}
 
       - name: Package
         run: |
@@ -147,11 +147,11 @@ jobs:
       - name: Build
         run: |
           cmake --build build -j"$(sysctl -n hw.ncpu)" \
-            --target bitcoind bitcoin-cli bitcoin-tx bitcoin-util bitcoin-wallet bitcoin-qt test_bitcoin
+            --target sha256coind sha256coin-cli sha256coin-tx sha256coin-util sha256coin-wallet sha256coin-qt test_sha256coin
 
       - name: Run unit tests
         working-directory: build
-        run: ./bin/test_bitcoin ${{ env.TEST_EXCLUDES }}
+        run: ./bin/test_sha256coin ${{ env.TEST_EXCLUDES }}
 
       - name: Build macOS .app bundle
         run: cmake --build build -j"$(sysctl -n hw.ncpu)" --target deploy
@@ -207,11 +207,11 @@ jobs:
       - name: Build
         run: |
           cmake --build build -j"$(sysctl -n hw.ncpu)" \
-            --target bitcoind bitcoin-cli bitcoin-tx bitcoin-util bitcoin-wallet bitcoin-qt test_bitcoin
+            --target sha256coind sha256coin-cli sha256coin-tx sha256coin-util sha256coin-wallet sha256coin-qt test_sha256coin
 
       - name: Run unit tests
         working-directory: build
-        run: ./bin/test_bitcoin ${{ env.TEST_EXCLUDES }}
+        run: ./bin/test_sha256coin ${{ env.TEST_EXCLUDES }}
 
       - name: Build macOS .app bundle
         run: cmake --build build -j"$(sysctl -n hw.ncpu)" --target deploy

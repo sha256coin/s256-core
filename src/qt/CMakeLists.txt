@@ -255,25 +255,24 @@ endif()
 
 add_subdirectory(locale)
 
-add_executable(bitcoin-qt
+add_executable(sha256coin-qt
   main.cpp
   ../init/bitcoin-qt.cpp
 )
 
-add_windows_resources(bitcoin-qt res/bitcoin-qt-res.rc)
-add_windows_application_manifest(bitcoin-qt)
+add_windows_resources(sha256coin-qt res/bitcoin-qt-res.rc)
+add_windows_application_manifest(sha256coin-qt)
 
-target_link_libraries(bitcoin-qt
+target_link_libraries(sha256coin-qt
   core_interface
   bitcoinqt
   bitcoin_node
 )
 
-import_plugins(bitcoin-qt)
-install_binary_component(bitcoin-qt HAS_MANPAGE)
-set_target_properties(bitcoin-qt PROPERTIES OUTPUT_NAME "sha256coin-qt")
+import_plugins(sha256coin-qt)
+install_binary_component(sha256coin-qt HAS_MANPAGE)
 if(WIN32)
-  set_target_properties(bitcoin-qt PROPERTIES WIN32_EXECUTABLE TRUE)
+  set_target_properties(sha256coin-qt PROPERTIES WIN32_EXECUTABLE TRUE)
 endif()
 
 if(ENABLE_IPC)

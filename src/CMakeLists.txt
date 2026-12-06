@@ -156,27 +156,26 @@ if(ENABLE_WALLET)
   add_subdirectory(wallet)
 
   if(BUILD_WALLET_TOOL)
-    add_executable(bitcoin-wallet
+    add_executable(sha256coin-wallet
       bitcoin-wallet.cpp
       init/bitcoin-wallet.cpp
       wallet/wallettool.cpp
     )
-    add_windows_resources(bitcoin-wallet bitcoin-wallet-res.rc)
-    add_windows_application_manifest(bitcoin-wallet)
-    target_link_libraries(bitcoin-wallet
+    add_windows_resources(sha256coin-wallet bitcoin-wallet-res.rc)
+    add_windows_application_manifest(sha256coin-wallet)
+    target_link_libraries(sha256coin-wallet
       core_interface
       bitcoin_wallet
       bitcoin_common
       bitcoin_util
       Boost::headers
     )
-    set_target_properties(bitcoin-wallet PROPERTIES OUTPUT_NAME "sha256coin-wallet")
-    install_binary_component(bitcoin-wallet HAS_MANPAGE)
+    install_binary_component(sha256coin-wallet HAS_MANPAGE)
   endif()
 endif()
 
 
-# P2P and RPC server functionality used by `bitcoind` and `bitcoin-qt` executables.
+# P2P and RPC server functionality used by `sha256coind` and `sha256coin-qt` executables.
 add_library(bitcoin_node STATIC EXCLUDE_FROM_ALL
   addrdb.cpp
   addrman.cpp
@@ -307,21 +306,20 @@ if(BUILD_BITCOIN_BIN)
   install_binary_component(bitcoin HAS_MANPAGE)
 endif()
 
-# Bitcoin Core bitcoind.
+# Bitcoin Core sha256coind.
 if(BUILD_DAEMON)
-  add_executable(bitcoind
+  add_executable(sha256coind
     bitcoind.cpp
     init/bitcoind.cpp
   )
-  add_windows_resources(bitcoind bitcoind-res.rc)
-  add_windows_application_manifest(bitcoind)
-  target_link_libraries(bitcoind
+  add_windows_resources(sha256coind bitcoind-res.rc)
+  add_windows_application_manifest(sha256coind)
+  target_link_libraries(sha256coind
     core_interface
     bitcoin_node
     $<TARGET_NAME_IF_EXISTS:bitcoin_wallet>
   )
-  set_target_properties(bitcoind PROPERTIES OUTPUT_NAME "sha256coind")
-  install_binary_component(bitcoind HAS_MANPAGE)
+  install_binary_component(sha256coind HAS_MANPAGE)
 endif()
 if(ENABLE_IPC AND BUILD_DAEMON)
   add_executable(bitcoin-node
@@ -351,10 +349,10 @@ target_link_libraries(bitcoin_cli
 
 # Bitcoin Core RPC client
 if(BUILD_CLI)
-  add_executable(bitcoin-cli bitcoin-cli.cpp)
-  add_windows_resources(bitcoin-cli bitcoin-cli-res.rc)
-  add_windows_application_manifest(bitcoin-cli)
-  target_link_libraries(bitcoin-cli
+  add_executable(sha256coin-cli bitcoin-cli.cpp)
+  add_windows_resources(sha256coin-cli bitcoin-cli-res.rc)
+  add_windows_application_manifest(sha256coin-cli)
+  target_link_libraries(sha256coin-cli
     core_interface
     bitcoin_cli
     bitcoin_common
@@ -362,37 +360,34 @@ if(BUILD_CLI)
     libevent::core
     libevent::extra
   )
-  set_target_properties(bitcoin-cli PROPERTIES OUTPUT_NAME "sha256coin-cli")
-  install_binary_component(bitcoin-cli HAS_MANPAGE)
+  install_binary_component(sha256coin-cli HAS_MANPAGE)
 endif()
 
 
 if(BUILD_TX)
-  add_executable(bitcoin-tx bitcoin-tx.cpp)
-  add_windows_resources(bitcoin-tx bitcoin-tx-res.rc)
-  add_windows_application_manifest(bitcoin-tx)
-  target_link_libraries(bitcoin-tx
+  add_executable(sha256coin-tx bitcoin-tx.cpp)
+  add_windows_resources(sha256coin-tx bitcoin-tx-res.rc)
+  add_windows_application_manifest(sha256coin-tx)
+  target_link_libraries(sha256coin-tx
     core_interface
     bitcoin_common
     bitcoin_util
     univalue
   )
-  set_target_properties(bitcoin-tx PROPERTIES OUTPUT_NAME "sha256coin-tx")
-  install_binary_component(bitcoin-tx HAS_MANPAGE)
+  install_binary_component(sha256coin-tx HAS_MANPAGE)
 endif()
 
 
 if(BUILD_UTIL)
-  add_executable(bitcoin-util bitcoin-util.cpp)
-  add_windows_resources(bitcoin-util bitcoin-util-res.rc)
-  add_windows_application_manifest(bitcoin-util)
-  target_link_libraries(bitcoin-util
+  add_executable(sha256coin-util bitcoin-util.cpp)
+  add_windows_resources(sha256coin-util bitcoin-util-res.rc)
+  add_windows_application_manifest(sha256coin-util)
+  target_link_libraries(sha256coin-util
     core_interface
     bitcoin_common
     bitcoin_util
   )
-  set_target_properties(bitcoin-util PROPERTIES OUTPUT_NAME "sha256coin-util")
-  install_binary_component(bitcoin-util HAS_MANPAGE)
+  install_binary_component(sha256coin-util HAS_MANPAGE)
 endif()
 
 
@@ -407,16 +402,16 @@ if(BUILD_KERNEL_LIB)
     add_subdirectory(test/kernel)
   endif()
   if(BUILD_UTIL_CHAINSTATE)
-    add_executable(bitcoin-chainstate
+    add_executable(sha256coin-chainstate
       bitcoin-chainstate.cpp
     )
-    add_windows_application_manifest(bitcoin-chainstate)
-    target_link_libraries(bitcoin-chainstate
+    add_windows_application_manifest(sha256coin-chainstate)
+    target_link_libraries(sha256coin-chainstate
       PRIVATE
         core_interface
         bitcoinkernel
     )
-    install_binary_component(bitcoin-chainstate INTERNAL)
+    install_binary_component(sha256coin-chainstate INTERNAL)
   endif()
 endif()
 
