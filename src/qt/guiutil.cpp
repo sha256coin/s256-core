@@ -636,13 +636,14 @@ bool SetStartOnSystemStartup(bool fAutoStart)
         if (!optionFile.good())
             return false;
         ChainType chain = gArgs.GetChainType();
-        // Write a bitcoin.desktop file to the autostart directory:
+        // Write the autostart .desktop file (the file name is historical, see GetAutostartFilePath):
         optionFile << "[Desktop Entry]\n";
         optionFile << "Type=Application\n";
         if (chain == ChainType::MAIN)
             optionFile << "Name=SHA256Coin\n";
         else
             optionFile << strprintf("Name=SHA256Coin (%s)\n", ChainTypeToString(chain));
+        optionFile << "Comment=SHA256Coin wallet and node\n";
         optionFile << "Exec=" << pszExePath << strprintf(" -min -chain=%s\n", ChainTypeToString(chain));
         optionFile << "Terminal=false\n";
         optionFile << "Hidden=false\n";
