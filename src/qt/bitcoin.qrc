@@ -1,6 +1,13 @@
 <!DOCTYPE RCC><RCC version="1.0">
     <qresource prefix="/icons">
         <file alias="bitcoin">res/icons/bitcoin.png</file>
+        <file alias="window_16">res/icons/window_16.png</file>
+        <file alias="window_20">res/icons/window_20.png</file>
+        <file alias="window_32">res/icons/window_32.png</file>
+        <file alias="window_48">res/icons/window_48.png</file>
+        <file alias="window_64">res/icons/window_64.png</file>
+        <file alias="window_128">res/icons/window_128.png</file>
+        <file alias="window_256">res/icons/window_256.png</file>
         <file alias="address-book">res/icons/address-book.png</file>
         <file alias="send">res/icons/send.png</file>
         <file alias="connect_0">res/icons/connect0.png</file>

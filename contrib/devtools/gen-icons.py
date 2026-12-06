@@ -30,6 +30,7 @@ Generated:
   share/pixmaps/bitcoin.ico                (NSIS installer, Linux)
   src/qt/res/icons/bitcoin.ico             (Windows application icon)
   src/qt/res/icons/bitcoin.icns            (macOS)
+  src/qt/res/icons/window_{16,20,32,48,64,128,256}.png  (runtime window/tray icon, see networkstyle.cpp)
   src/qt/res/icons/bitcoin_testnet.ico     (hue-shifted: green)
   src/qt/res/icons/bitcoin_signet.ico      (hue-shifted: olive yellow)
 
@@ -54,6 +55,7 @@ PIXMAP_SIZES = (16, 32, 64, 128, 256)
 WIN_ICO_SIZES = (16, 20, 32, 48, 64, 128, 256)
 NET_ICO_SIZES = (16, 32, 48, 64, 128, 256)
 ICNS_SIZES = (16, 32, 64, 128, 256, 512, 1024)
+WINDOW_ICON_SIZES = (16, 20, 32, 48, 64, 128, 256)   # src/qt/res/icons/window_<N>.png, the runtime window/tray icon
 
 # testnet/signet: hue rotation (degrees) from the orange master, plus
 # saturation/value factors to keep them calmer than a pure hue shift.
@@ -316,6 +318,8 @@ def build(master=None):
         out[f"share/pixmaps/bitcoin{s}.png"] = png_bytes(im)
         out[f"share/pixmaps/bitcoin{s}.xpm"] = xpm_bytes(im, xpm_name(f"share/pixmaps/bitcoin{s}.xpm"))
     win = ico_bytes(frames(full, small, WIN_ICO_SIZES))
+    for s, im in frames(full, small, WINDOW_ICON_SIZES).items():
+        out[f"src/qt/res/icons/window_{s}.png"] = png_bytes(im)
     out["share/pixmaps/bitcoin.ico"] = win
     out["src/qt/res/icons/bitcoin.ico"] = win
     out["src/qt/res/icons/bitcoin.icns"] = icns_bytes(frames(full, small, ICNS_SIZES))
