@@ -299,11 +299,11 @@ endif()
 
 # Bitcoin wrapper executable that can call other executables.
 if(BUILD_BITCOIN_BIN)
-  add_executable(bitcoin bitcoin.cpp)
-  add_windows_resources(bitcoin bitcoin-res.rc)
-  add_windows_application_manifest(bitcoin)
-  target_link_libraries(bitcoin core_interface bitcoin_common bitcoin_util)
-  install_binary_component(bitcoin HAS_MANPAGE)
+  add_executable(sha256coin bitcoin.cpp)
+  add_windows_resources(sha256coin sha256coin-res.rc)
+  add_windows_application_manifest(sha256coin)
+  target_link_libraries(sha256coin core_interface bitcoin_common bitcoin_util)
+  install_binary_component(sha256coin HAS_MANPAGE)
 endif()
 
 # Bitcoin Core sha256coind.
@@ -322,17 +322,17 @@ if(BUILD_DAEMON)
   install_binary_component(sha256coind HAS_MANPAGE)
 endif()
 if(ENABLE_IPC AND BUILD_DAEMON)
-  add_executable(bitcoin-node
+  add_executable(sha256coin-node
     bitcoind.cpp
     init/bitcoin-node.cpp
   )
-  target_link_libraries(bitcoin-node
+  target_link_libraries(sha256coin-node
     core_interface
     bitcoin_node
     bitcoin_ipc
     $<TARGET_NAME_IF_EXISTS:bitcoin_wallet>
   )
-  install_binary_component(bitcoin-node INTERNAL)
+  install_binary_component(sha256coin-node INTERNAL)
 endif()
 
 

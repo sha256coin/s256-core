@@ -319,7 +319,7 @@ def get_binary_paths(config):
 
     paths = types.SimpleNamespace()
     binaries = {
-        "bitcoin": "BITCOIN_BIN",
+        "sha256coin": "BITCOIN_BIN",
         "sha256coind": "BITCOIND",
         "bench_sha256coin": "BITCOIN_BENCH",
         "sha256coin-cli": "BITCOINCLI",

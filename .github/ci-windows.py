@@ -162,7 +162,7 @@ def run_tests(ci_type):
     if ci_type == "standard":
         os.environ["DIR_UNIT_TEST_DATA"] = str(workspace / "unit_test_data")
         test_envs = {
-            "BITCOIN_BIN": "bitcoin.exe",
+            "BITCOIN_BIN": "sha256coin.exe",
             "BITCOIND": "bitcoind.exe",
             "BITCOINCLI": "bitcoin-cli.exe",
             "BITCOIN_BENCH": "bench_sha256coin.exe",

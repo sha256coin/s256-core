@@ -19,7 +19,7 @@ function(setup_split_debug_script)
 endfunction()
 
 function(add_windows_deploy_target)
-  if(MINGW AND TARGET bitcoin AND TARGET sha256coin-qt AND TARGET sha256coind AND TARGET sha256coin-cli AND TARGET sha256coin-tx AND TARGET sha256coin-wallet AND TARGET sha256coin-util AND TARGET test_sha256coin)
+  if(MINGW AND TARGET sha256coin AND TARGET sha256coin-qt AND TARGET sha256coind AND TARGET sha256coin-cli AND TARGET sha256coin-tx AND TARGET sha256coin-wallet AND TARGET sha256coin-util AND TARGET test_sha256coin)
     find_program(MAKENSIS_EXECUTABLE makensis)
     if(NOT MAKENSIS_EXECUTABLE)
       add_custom_target(deploy
@@ -35,7 +35,7 @@ function(add_windows_deploy_target)
     add_custom_command(
       OUTPUT ${PROJECT_BINARY_DIR}/bitcoin-win64-setup.exe
       COMMAND ${CMAKE_COMMAND} -E make_directory ${PROJECT_BINARY_DIR}/release
-      COMMAND ${CMAKE_STRIP} $<TARGET_FILE:bitcoin> -o ${PROJECT_BINARY_DIR}/release/$<TARGET_FILE_NAME:bitcoin>
+      COMMAND ${CMAKE_STRIP} $<TARGET_FILE:sha256coin> -o ${PROJECT_BINARY_DIR}/release/$<TARGET_FILE_NAME:sha256coin>
       COMMAND ${CMAKE_STRIP} $<TARGET_FILE:sha256coin-qt> -o ${PROJECT_BINARY_DIR}/release/$<TARGET_FILE_NAME:sha256coin-qt>
       COMMAND ${CMAKE_STRIP} $<TARGET_FILE:sha256coind> -o ${PROJECT_BINARY_DIR}/release/$<TARGET_FILE_NAME:sha256coind>
       COMMAND ${CMAKE_STRIP} $<TARGET_FILE:sha256coin-cli> -o ${PROJECT_BINARY_DIR}/release/$<TARGET_FILE_NAME:sha256coin-cli>

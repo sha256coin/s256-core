@@ -34,6 +34,13 @@ BOOST_AUTO_TEST_CASE(parse_address_test)
     check_address("unix", "unix:/var/empty/notexist/test_bitcoin.sock", "");
     check_address("unix:", "unix:/var/empty/notexist/test_bitcoin.sock", "");
     check_address("unix:path.sock", "unix:/var/empty/notexist/path.sock", "");
+    // The default socket name drops the executable name prefix: the
+    // multiprocess node (sha256coin-node) keeps using node.sock.
+    {
+        std::string address{"unix"};
+        BOOST_CHECK_EXCEPTION(process->connect(datadir, "sha256coin-node", address), std::system_error, check_notexist);
+        BOOST_CHECK_EQUAL(address, "unix:/var/empty/notexist/node.sock");
+    }
     check_address("unix:0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.sock",
                   "unix:/var/empty/notexist/0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.sock",
                   "Unix address path \"/var/empty/notexist/0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.sock\" exceeded maximum socket path length");
