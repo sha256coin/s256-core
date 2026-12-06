@@ -42,14 +42,14 @@ To install Python, run:
 winget install python3
 ```
 
-### 2. Clone Bitcoin Repository
+### 2. Clone the s256-core Repository
 
 `git` should already be installed as a component of Visual Studio. If not, download and install [Git for Windows](https://git-scm.com/downloads/win).
 
-Clone the Bitcoin Core repository to a directory. All build scripts and commands will run from this directory.
+Clone the s256-core repository to a directory. All build scripts and commands will run from this directory.
 
 ```powershell
-git clone https://github.com/bitcoin/bitcoin.git
+git clone https://github.com/sha256coin/s256-core.git
 ```
 
 
@@ -107,7 +107,7 @@ cmake -B build --preset vs2026-static -DVCPKG_INSTALL_OPTIONS="--x-buildtrees-ro
 ```
 
 If vcpkg installation fails with the message "Paths with embedded space may be handled incorrectly", which
-can occur if your local Bitcoin Core repository path contains spaces, you can override the vcpkg install directory
+can occur if your local s256-core repository path contains spaces, you can override the vcpkg install directory
 by setting the [`VCPKG_INSTALLED_DIR`](https://github.com/microsoft/vcpkg-docs/blob/main/vcpkg/users/buildsystems/cmake-integration.md#vcpkg_installed_dir) variable:
 
 ```powershell
@@ -128,4 +128,4 @@ Available features are listed in the [`vcpkg.json`](/vcpkg.json) file.
 
 ### Antivirus Software
 
-To improve the build process performance, one might add the Bitcoin repository directory to the Microsoft Defender Antivirus exclusions.
+To improve the build process performance, one might add the s256-core repository directory to the Microsoft Defender Antivirus exclusions.

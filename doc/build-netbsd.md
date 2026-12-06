@@ -49,12 +49,12 @@ Compile with `-DENABLE_IPC=OFF` if you do not need IPC functionality.
 
 See [dependencies.md](dependencies.md) for a complete overview.
 
-### 2. Clone Bitcoin Repo
+### 2. Clone the s256-core Repository
 
-Clone the Bitcoin Core repository to a directory. All build scripts and commands will run from this directory.
+Clone the s256-core repository to a directory. All build scripts and commands will run from this directory.
 
 ```bash
-git clone https://github.com/bitcoin/bitcoin.git
+git clone https://github.com/sha256coin/s256-core.git
 ```
 
 ### 3. Install Optional Dependencies
