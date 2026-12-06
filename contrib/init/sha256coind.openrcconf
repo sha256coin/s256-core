@@ -1,0 +1,33 @@
+# /etc/conf.d/sha256coind: config file for /etc/init.d/sha256coind
+
+# Config file location
+#SHA256COIND_CONFIGFILE="/etc/sha256coin/sha256coin.conf"
+
+# What directory to write pidfile to?  (created and owned by $SHA256COIND_USER)
+#SHA256COIND_PIDDIR="/var/run/sha256coind"
+
+# What filename to give the pidfile
+#SHA256COIND_PIDFILE="${SHA256COIND_PIDDIR}/sha256coind.pid"
+
+# Where to write sha256coind data (be mindful that the blockchain is large)
+#SHA256COIND_DATADIR="/var/lib/sha256coind"
+
+# User and group to own sha256coind process
+#SHA256COIND_USER="sha256coin"
+#SHA256COIND_GROUP="sha256coin"
+
+# Path to sha256coind executable
+#SHA256COIND_BIN="/usr/bin/sha256coind"
+
+# Nice value to run sha256coind under
+#SHA256COIND_NICE=0
+
+# Additional options (avoid -conf and -datadir, use flags above)
+#SHA256COIND_OPTS=""
+
+# The timeout in seconds OpenRC will wait for sha256coind to terminate
+# after a SIGTERM has been raised.
+# Note that this will be mapped as argument to start-stop-daemon's
+# '--retry' option, which means you can specify a retry schedule
+# here. For more information see man 8 start-stop-daemon.
+SHA256COIND_SIGTERM_TIMEOUT=600

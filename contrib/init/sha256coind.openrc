@@ -1,0 +1,93 @@
+#!/sbin/openrc-run
+
+# backward compatibility for existing gentoo layout 
+#
+if [ -d "/var/lib/sha256coin/.sha256coin" ]; then
+	SHA256COIND_DEFAULT_DATADIR="/var/lib/sha256coin/.sha256coin"
+else
+	SHA256COIND_DEFAULT_DATADIR="/var/lib/sha256coind"
+fi
+
+SHA256COIND_CONFIGFILE=${SHA256COIND_CONFIGFILE:-/etc/sha256coin/sha256coin.conf}
+SHA256COIND_PIDDIR=${SHA256COIND_PIDDIR:-/var/run/sha256coind}
+SHA256COIND_PIDFILE=${SHA256COIND_PIDFILE:-${SHA256COIND_PIDDIR}/sha256coind.pid}
+SHA256COIND_DATADIR=${SHA256COIND_DATADIR:-${SHA256COIND_DEFAULT_DATADIR}}
+SHA256COIND_USER=${SHA256COIND_USER:-${SHA256COIN_USER:-sha256coin}}
+SHA256COIND_GROUP=${SHA256COIND_GROUP:-sha256coin}
+SHA256COIND_BIN=${SHA256COIND_BIN:-/usr/bin/sha256coind}
+SHA256COIND_NICE=${SHA256COIND_NICE:-${NICELEVEL:-0}}
+SHA256COIND_OPTS="${SHA256COIND_OPTS:-${SHA256COIN_OPTS}}"
+
+name="SHA256Coin daemon"
+description="SHA256Coin cryptocurrency P2P network daemon"
+
+command="/usr/bin/sha256coind"
+command_args="-pid=\"${SHA256COIND_PIDFILE}\" \
+		-conf=\"${SHA256COIND_CONFIGFILE}\" \
+		-datadir=\"${SHA256COIND_DATADIR}\" \
+		-daemon \
+		${SHA256COIND_OPTS}"
+
+required_files="${SHA256COIND_CONFIGFILE}"
+start_stop_daemon_args="-u ${SHA256COIND_USER} \
+			-N ${SHA256COIND_NICE} -w 2000"
+pidfile="${SHA256COIND_PIDFILE}"
+
+# The retry schedule to use when stopping the daemon. Could be either
+# a timeout in seconds or multiple signal/timeout pairs (like
+# "SIGKILL/180 SIGTERM/300")
+retry="${SHA256COIND_SIGTERM_TIMEOUT}"
+
+depend() {
+	need localmount net
+}
+
+# verify
+# 1) that the datadir exists and is writable (or create it)
+# 2) that a directory for the pid exists and is writable
+# 3) ownership and permissions on the config file
+start_pre() {
+	checkpath \
+	-d \
+	--mode 0750 \
+	--owner "${SHA256COIND_USER}:${SHA256COIND_GROUP}" \
+	"${SHA256COIND_DATADIR}"
+
+	checkpath \
+	-d \
+	--mode 0755 \
+	--owner "${SHA256COIND_USER}:${SHA256COIND_GROUP}" \
+	"${SHA256COIND_PIDDIR}"
+
+	checkpath -f \
+	-o "${SHA256COIND_USER}:${SHA256COIND_GROUP}" \
+	-m 0660 \
+	"${SHA256COIND_CONFIGFILE}"
+
+	checkconfig || return 1
+}
+
+checkconfig()
+{
+	if grep -qs '^rpcuser=' "${SHA256COIND_CONFIGFILE}" && \
+		! grep -qs '^rpcpassword=' "${SHA256COIND_CONFIGFILE}" ; then
+		eerror ""
+		eerror "ERROR: You must set a secure rpcpassword to run sha256coind."
+		eerror "The setting must appear in ${SHA256COIND_CONFIGFILE}"
+		eerror ""
+		eerror "This password is security critical to securing wallets "
+		eerror "and must not be the same as the rpcuser setting."
+		eerror "You can generate a suitable random password using the following "
+		eerror "command from the shell:"
+		eerror ""
+		eerror "bash -c 'tr -dc a-zA-Z0-9 < /dev/urandom | head -c32 && echo'"
+		eerror ""
+		eerror "It is recommended that you also set alertnotify so you are "
+		eerror "notified of problems:"
+		eerror ""
+		eerror "ie: alertnotify=echo %%s | mail -s \"SHA256Coin Alert\"" \
+			"admin@foo.com"
+		eerror ""
+		return 1
+	fi
+}
