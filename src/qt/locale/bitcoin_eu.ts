@@ -165,7 +165,7 @@ Sinatzea soilik posible da 'legacy' motako helbideekin.</translation>
     </message>
     <message>
         <source>Warning: If you encrypt your wallet and lose your passphrase, you will &lt;b&gt;LOSE ALL OF YOUR SHA256COINS&lt;/b&gt;!</source>
-        <translation type="unfinished">Abisua: Zure zorroa enkriptatzen baduzu eta zure pasahitza galtzen baduzu, &lt;b&gt;BITCOIN GUZTIAK GALDUKO DITUZU&lt;/b&gt;!</translation>
+        <translation type="unfinished">Abisua: Zure zorroa enkriptatzen baduzu eta zure pasahitza galtzen baduzu, &lt;b&gt;SHA256COIN GUZTIAK GALDUKO DITUZU&lt;/b&gt;!</translation>
     </message>
     <message>
         <source>Are you sure you wish to encrypt your wallet?</source>
@@ -4167,8 +4167,8 @@ Joan Fitxategia &gt; Ireki Zorro menura zorro bat kargatzeko.
         <translation type="unfinished">Errorea: Dumpfile identifikatzaile erregistroa okerra da. Lortu "%s", espero zen "%s".</translation>
     </message>
     <message>
-        <source>Error: Dumpfile version is not supported. This version of bitcoin-wallet only supports version 1 dumpfiles. Got dumpfile with version %s</source>
-        <translation type="unfinished">Errorea: Dump fitxategiaren bertsioa ez da onartzen. Bitcoin-wallet honen bertsio honek soilik 1. bertsioko dump fitxategiak onartzen ditu. Jasotako dump fitxategiak %s bertsioa du.</translation>
+        <source>Error: Dumpfile version is not supported. This version of sha256coin-wallet only supports version 1 dumpfiles. Got dumpfile with version %s</source>
+        <translation type="unfinished">Errorea: Dump fitxategiaren bertsioa ez da onartzen. SHA256Coin-wallet honen bertsio honek soilik 1. bertsioko dump fitxategiak onartzen ditu. Jasotako dump fitxategiak %s bertsioa du.</translation>
     </message>
     <message>
         <source>Error: Unable to produce descriptors for this legacy wallet. Make sure to provide the wallet's passphrase if it is encrypted.</source>

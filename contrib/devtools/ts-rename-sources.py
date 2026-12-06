@@ -17,8 +17,11 @@ lists the same sources, gets the same source rewrite.
 
 Rule (in this order, whole words only, never "Bitcoin Core"):
   bitcoin:// -> sha256coin://   bitcoin: -> sha256coin:
+  bitcoin-wallet/-cli/-tx/-util/-qt/-gui/-node/-chainstate, bitcoind -> sha256coin-..., sha256coind
   bitcoins / BITCOINS -> SHA256Coins / SHA256COINS
-  Bitcoin / bitcoin   -> SHA256Coin
+  BITCOIN -> SHA256COIN   Bitcoin / bitcoin -> SHA256Coin
+"Whole word": not adjacent to an ASCII letter or digit. Inflected or attached forms
+(Bitcoinu, bitcoinové, %1Bitcoin) are left alone.
 
 If translations are ever re-imported from upstream, run this script again.
 
@@ -39,12 +42,19 @@ TOP = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], check=True,
                           capture_output=True, text=True).stdout.strip())
 LOCALE = TOP / "src/qt/locale"
 
+# "Whole word" means: not adjacent to an ASCII letter or digit, so the word still matches
+# next to CJK text ("Bitcoin网络") but not inside inflected forms ("Bitcoinu", "bitcoinové").
+L, R = r"(?<![A-Za-z0-9])", r"(?![A-Za-z0-9])"
+PROGRAMS = "wallet|cli|tx|util|qt|gui|node|chainstate"
 RULES = (
-    (r"\bbitcoin://", "sha256coin://"),
-    (r"\bbitcoin:", "sha256coin:"),
-    (r"\bBITCOINS\b", "SHA256COINS"),
-    (r"\b[Bb]itcoins\b", "SHA256Coins"),
-    (r"\b[Bb]itcoin\b(?! Core)", "SHA256Coin"),
+    (L + r"bitcoin://", "sha256coin://"),
+    (L + r"bitcoin:", "sha256coin:"),
+    (L + rf"bitcoin-({PROGRAMS})" + R, r"sha256coin-\1"),
+    (L + r"bitcoind" + R, "sha256coind"),
+    (L + r"BITCOINS" + R, "SHA256COINS"),
+    (L + r"[Bb]itcoins" + R, "SHA256Coins"),
+    (L + r"BITCOIN" + R, "SHA256COIN"),
+    (L + r"[Bb]itcoin" + R + r"(?! Core)", "SHA256Coin"),
 )
 
 
@@ -93,7 +103,11 @@ def process(text, current, stats):
             raw_old = SOURCE.search(msg).group(2)
             old = html.unescape(raw_old)
             new = rename(old)
-            if new == old or (name, new) not in current or (name, old) in current:
+            if new != old and (name, new) in current and (name, old) not in current:
+                pass                                        # stale source: re-attach it
+            elif (name, old) in current and re.search(r"(?i)sha256coin", old):
+                new = old                                   # source already current: normalise the translation
+            else:
                 return msg
             def fix_tr(tm):
                 before = tm.group(2)
@@ -101,7 +115,7 @@ def process(text, current, stats):
                 if FORMAT.findall(before) != FORMAT.findall(after):
                     stats["format_mismatch"].append((name, old))
                 return tm.group(1) + after + tm.group(3)
-            msg2 = SOURCE.sub(lambda s: s.group(1) + rename(raw_old) + s.group(3), msg, count=1)
+            msg2 = SOURCE.sub(lambda s: s.group(1) + (rename(raw_old) if new != old else raw_old) + s.group(3), msg, count=1)
             head, sep, tail = msg2.partition("</source>")
             tail = TRANSLATION.sub(fix_tr, tail)
             stats["messages"].append((name, old))
