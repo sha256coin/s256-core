@@ -94,7 +94,7 @@ jobs:
       - name: Package
         run: |
           set -euo pipefail
-          VERSION="${GITHUB_REF_NAME}"
+          VERSION="${GITHUB_REF_NAME//\//-}"
           DIST="SHA256Coin-${VERSION}-${{ matrix.target }}"
           mkdir -p "$DIST/bin"
           cp README.md COPYING "$DIST/"
@@ -167,7 +167,7 @@ jobs:
       - name: Package
         run: |
           set -euo pipefail
-          VERSION="${GITHUB_REF_NAME}"
+          VERSION="${GITHUB_REF_NAME//\//-}"
           DIST="SHA256Coin-${VERSION}-macos-arm64"
           mkdir -p "$DIST/bin"
           cp README.md COPYING "$DIST/"
@@ -224,7 +224,7 @@ jobs:
       - name: Package
         run: |
           set -euo pipefail
-          VERSION="${GITHUB_REF_NAME}"
+          VERSION="${GITHUB_REF_NAME//\//-}"
           DIST="SHA256Coin-${VERSION}-macos-x86_64"
           mkdir -p "$DIST/bin"
           cp README.md COPYING "$DIST/"
